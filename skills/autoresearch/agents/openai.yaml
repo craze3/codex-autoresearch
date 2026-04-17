@@ -1,0 +1,16 @@
+interface:
+  display_name: "Autoresearch"
+  short_description: "Run guarded self-improvement loops in any repo."
+  icon_small: "./assets/icon-small.svg"
+  icon_large: "./assets/icon-large.svg"
+  brand_color: "#14532D"
+  default_prompt: "Use $autoresearch to initialize or resume a guarded optimization loop in this repo."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "codex-autoresearch"
+      description: "Codex Autoresearch MCP controller"
+
+policy:
+  allow_implicit_invocation: false

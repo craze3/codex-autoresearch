@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Codex Autoresearch">
+  <rect width="256" height="256" rx="56" fill="#14532D"/>
+  <circle cx="186" cy="70" r="22" fill="#86EFAC"/>
+  <path d="M72 182V74h34l22 38 24-38h30v108h-34v-57l-20 31h-2l-20-31v57H72Z" fill="#E7F7EC"/>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "codex-autoresearch": {
+      "command": "node",
+      "args": [
+        "./mcp/server.js"
+      ],
+      "cwd": "."
+    }
+  }
+}
