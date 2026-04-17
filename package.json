@@ -4,8 +4,12 @@
   "description": "Codex plugin and MCP controller for evaluator-driven self-improvement loops.",
   "type": "module",
   "license": "MIT",
+  "bin": {
+    "codex-autoresearch": "./bin/codex-autoresearch.js"
+  },
   "scripts": {
     "test": "node --test",
-    "smoke:mcp": "node mcp/server.js --help"
+    "smoke:mcp": "node mcp/server.js --help",
+    "smoke:cli": "node bin/codex-autoresearch.js status --json"
   }
 }

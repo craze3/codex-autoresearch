@@ -21,13 +21,17 @@ export function listStatusEntries(repoRoot) {
   const stdout = runCommand('git status --porcelain', {
     cwd: repoRoot,
     allowFailure: true,
-  }).stdout.trim();
+  }).stdout;
 
-  if (!stdout) {
+  if (!stdout.trim()) {
     return [];
   }
 
-  return stdout.split('\n').map((line) => {
+  return stdout
+    .split('\n')
+    .map((line) => line.replace(/\r$/, ''))
+    .filter((line) => line.trim())
+    .map((line) => {
     const code = line.slice(0, 2);
     const filePath = line.slice(3).trim();
     return {
@@ -35,7 +39,7 @@ export function listStatusEntries(repoRoot) {
       path: filePath,
       untracked: code === '??',
     };
-  });
+    });
 }
 
 export function checkoutBranch(repoRoot, branchName) {
@@ -50,6 +54,40 @@ export function checkoutBranch(repoRoot, branchName) {
   }
 
   runCommand(`git checkout -b ${branchName}`, { cwd: repoRoot });
+}
+
+export function createBranchAt(repoRoot, branchName, startPoint) {
+  runCommand(`git branch ${branchName} ${startPoint}`, { cwd: repoRoot });
+}
+
+export function deleteBranch(repoRoot, branchName) {
+  runCommand(`git branch -D ${branchName}`, { cwd: repoRoot, allowFailure: true });
+}
+
+export function branchExists(repoRoot, branchName) {
+  return runCommand(`git rev-parse --verify ${branchName}`, {
+    cwd: repoRoot,
+    allowFailure: true,
+  }).code === 0;
+}
+
+export function cherryPick(repoRoot, commits) {
+  if (!commits.length) {
+    return;
+  }
+  const quoted = commits.map((commit) => JSON.stringify(commit)).join(' ');
+  runCommand(`git cherry-pick ${quoted}`, { cwd: repoRoot });
+}
+
+export function abortCherryPick(repoRoot) {
+  runCommand('git cherry-pick --abort', { cwd: repoRoot, allowFailure: true });
+}
+
+export function getChangedFilesForCommit(repoRoot, commit) {
+  const output = runCommand(`git diff-tree --no-commit-id --name-only -r ${commit}`, {
+    cwd: repoRoot,
+  }).stdout.trim();
+  return output ? output.split('\n').map((line) => line.trim()).filter(Boolean) : [];
 }
 
 export function stageAll(repoRoot) {

@@ -1,14 +1,15 @@
 {
   "name": "codex-autoresearch",
   "version": "0.1.0",
-  "description": "Evaluator-driven self-improvement loops inside Codex Desktop.",
+  "description": "Evaluator-driven self-improvement loops inside Codex.",
   "license": "MIT",
+  "author": "codex-autoresearch contributors",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Codex Autoresearch",
     "shortDescription": "Run controlled self-improvement loops in any repo.",
-    "longDescription": "Scaffold repo-local evaluator contracts, run guarded optimization loops, and keep only measured wins inside Codex Desktop.",
+    "longDescription": "Scaffold repo-local evaluator contracts, run guarded optimization loops, and keep only measured wins inside Codex.",
     "developerName": "Open Source",
     "category": "Productivity",
     "capabilities": [
@@ -17,8 +18,8 @@
       "Automation"
     ],
     "brandColor": "#14532D",
-    "composerIcon": "./skills/autoresearch/assets/icon-small.svg",
-    "logo": "./skills/autoresearch/assets/icon-large.svg",
+    "composerIcon": "./assets/icon-small.svg",
+    "logo": "./assets/icon-large.svg",
     "defaultPrompt": [
       "Use $autoresearch to initialize this repo for evaluator-driven optimization.",
       "Use $autoresearch to optimize the current repo with polling off.",

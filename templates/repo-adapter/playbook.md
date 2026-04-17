@@ -40,6 +40,32 @@ The benchmark command must write JSON to `.codex-autoresearch/state/latest-summa
 
 `status` may also be `error`, `checks_failed`, or `crash`.
 
+Optional fields:
+
+```json
+{
+  "secondary_metrics": {
+    "latency_ms": 123.4
+  }
+}
+```
+
+```json
+{
+  "verification": {
+    "rubric_score": 6,
+    "weighted_score": 5.2,
+    "score_logprobs": {
+      "5": 0.2,
+      "6": 0.5,
+      "7": 0.3
+    }
+  }
+}
+```
+
+If `verification.weighted_score` is present, the controller may use it as a tie-breaker when the primary metric is equal.
+
 ## Suggested Init Workflow
 
 1. Inspect the real repo entrypoints.

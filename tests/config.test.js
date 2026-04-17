@@ -9,5 +9,7 @@ test('config roundtrips through TOML', () => {
   const parsed = parseToml(stringifyToml(config));
   assert.deepEqual(parsed.metric, config.metric);
   assert.deepEqual(parsed.polling, config.polling);
+  assert.deepEqual(parsed.automation, config.automation);
+  assert.deepEqual(parsed.limits, config.limits);
   assert.deepEqual(parsed.protected_paths, config.protected_paths);
 });

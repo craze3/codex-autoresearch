@@ -23,6 +23,7 @@ export function getRepoPaths(repoRoot) {
     latestStatePath: path.join(stateRoot, 'latest.json'),
     experimentsPath: path.join(stateRoot, 'experiments.jsonl'),
     summaryPath: path.join(stateRoot, 'latest-summary.json'),
+    finalizePath: path.join(stateRoot, 'finalize.json'),
   };
 }
 

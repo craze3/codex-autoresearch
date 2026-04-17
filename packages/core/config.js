@@ -7,6 +7,8 @@ import { exists, readText, writeText } from './utils.js';
 export const DEFAULT_METRIC_NAME = 'score';
 export const DEFAULT_METRIC_DIRECTION = 'lower';
 export const DEFAULT_POLLING_MODE = 'auto';
+export const DEFAULT_AUTOMATION_INTERVAL_MINUTES = 3;
+export const DEFAULT_MAX_ITERATIONS = 25;
 
 export function createDefaultConfig() {
   return {
@@ -27,6 +29,14 @@ export function createDefaultConfig() {
     },
     polling: {
       mode: DEFAULT_POLLING_MODE,
+    },
+    automation: {
+      interval_minutes: DEFAULT_AUTOMATION_INTERVAL_MINUTES,
+      name: 'Autoresearch Watch',
+      prompt: 'Check $autoresearch status in this thread. If a benchmark is still running, summarize progress only. If a run completed, continue the guarded keep/discard loop without editing protected evaluator files.',
+    },
+    limits: {
+      max_iterations: DEFAULT_MAX_ITERATIONS,
     },
     artifacts: {
       summary_file: `${ADAPTER_DIR}/state/latest-summary.json`,
@@ -75,6 +85,14 @@ export function normalizeConfig(input) {
     polling: {
       ...config.polling,
       ...(input.polling ?? {}),
+    },
+    automation: {
+      ...config.automation,
+      ...(input.automation ?? {}),
+    },
+    limits: {
+      ...config.limits,
+      ...(input.limits ?? {}),
     },
     artifacts: {
       ...config.artifacts,

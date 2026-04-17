@@ -65,6 +65,43 @@ const toolDefinitions = [
     },
   },
   {
+    name: 'autoresearch_bind_automation',
+    description: 'Persist the current thread heartbeat automation id and metadata in controller state.',
+    inputSchema: {
+      type: 'object',
+      required: ['id'],
+      properties: {
+        id: { type: 'string' },
+        name: { type: 'string' },
+        status: { type: 'string' },
+        interval_minutes: { type: 'number' },
+        repo_path: { type: 'string' }
+      }
+    },
+  },
+  {
+    name: 'autoresearch_clear_automation',
+    description: 'Clear the stored heartbeat automation metadata after deletion or disablement.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        note: { type: 'string' },
+        repo_path: { type: 'string' }
+      }
+    },
+  },
+  {
+    name: 'autoresearch_finalize',
+    description: 'Create lightweight review branches from kept commits without using worktrees.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        label: { type: 'string' },
+        repo_path: { type: 'string' }
+      }
+    },
+  },
+  {
     name: 'autoresearch_keep',
     description: 'Keep the current winning experiment and auto-commit it.',
     inputSchema: {
@@ -120,6 +157,17 @@ async function callTool(name, args = {}) {
       return controller.stop();
     case 'autoresearch_set_polling':
       return controller.setPolling(args.mode);
+    case 'autoresearch_bind_automation':
+      return controller.bindAutomation({
+        id: args.id || '',
+        name: args.name || '',
+        status: args.status || 'active',
+        intervalMinutes: args.interval_minutes || null,
+      });
+    case 'autoresearch_clear_automation':
+      return controller.clearAutomation(args.note || '');
+    case 'autoresearch_finalize':
+      return controller.finalize({ label: args.label || '' });
     case 'autoresearch_keep':
       return controller.keep(args.note || '');
     case 'autoresearch_discard':

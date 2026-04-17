@@ -20,6 +20,14 @@ export function createDefaultState(repoRoot) {
       pollingMode: 'auto',
       automationRecommended: false,
       lastGoal: '',
+      automation: {
+        desired: false,
+        status: 'idle',
+        id: '',
+        name: '',
+        intervalMinutes: 3,
+        lastSyncedAt: null,
+      },
     },
     counters: {
       total: 0,
@@ -28,9 +36,13 @@ export function createDefaultState(repoRoot) {
       crashed: 0,
       checksFailed: 0,
     },
+    stats: {
+      confidence: null,
+    },
     baseline: null,
     bestRun: null,
     activeExperiment: null,
+    history: [],
     lastUpdatedAt: nowIso(),
     paths: {
       configPath: paths.configPath,
@@ -39,9 +51,43 @@ export function createDefaultState(repoRoot) {
   };
 }
 
+export function normalizeState(repoRoot, input = {}) {
+  const defaults = createDefaultState(repoRoot);
+  return {
+    ...defaults,
+    ...input,
+    setup: {
+      ...defaults.setup,
+      ...(input.setup ?? {}),
+    },
+    session: {
+      ...defaults.session,
+      ...(input.session ?? {}),
+      automation: {
+        ...defaults.session.automation,
+        ...(input.session?.automation ?? {}),
+      },
+    },
+    counters: {
+      ...defaults.counters,
+      ...(input.counters ?? {}),
+    },
+    stats: {
+      ...defaults.stats,
+      ...(input.stats ?? {}),
+    },
+    paths: {
+      ...defaults.paths,
+      ...(input.paths ?? {}),
+    },
+    history: Array.isArray(input.history) ? input.history : defaults.history,
+  };
+}
+
 export async function loadState(repoRoot) {
   const paths = getRepoPaths(repoRoot);
-  return (await readJson(paths.latestStatePath, createDefaultState(repoRoot))) ?? createDefaultState(repoRoot);
+  const state = await readJson(paths.latestStatePath, createDefaultState(repoRoot));
+  return normalizeState(repoRoot, state ?? {});
 }
 
 export async function saveState(repoRoot, state) {
